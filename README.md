@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bookmark App
 
-## Getting Started
+A simple bookmark manager built using Next.js (App Router), Supabase, and Tailwind CSS.  
+Users can log in with Google, add private bookmarks, view them in real-time, and delete them.
 
-First, run the development server:
+## Live Demo
+🔗 https://smart-bookmark-app.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## GitHub Repository
+🔗 https://github.com/Payalingle/smart-bookmark-app
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Google OAuth Authentication**  
+   Users can sign up and log in using Google only (no email/password).
 
-## Learn More
+2. **Add Bookmarks**  
+   Logged-in users can add bookmarks with a URL and title.
 
-To learn more about Next.js, take a look at the following resources:
+3. **Private Bookmarks**  
+   Each user can only see their own bookmarks.  
+   (User A cannot access User B’s bookmarks)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Real-time Updates**  
+   Bookmark list updates instantly without refreshing the page.  
+   If two tabs are open, changes in one tab appear in the other automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. **Delete Bookmarks**  
+   Users can delete only their own bookmarks.
 
-## Deploy on Vercel
+6. **Deployed on Vercel**  
+   The application is live and accessible via the Vercel deployment link.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tech Stack
+
+- **Frontend:** Next.js (App Router)
+- **Backend & Database:** Supabase (Auth, PostgreSQL, Realtime)
+- **Styling:** Tailwind CSS
+- **Deployment:** Vercel
+
+---
+
+## How It Works
+
+1. User opens the app and logs in using Google OAuth.
+2. After login, the user can add bookmarks (URL + title).
+3. Bookmarks are stored in Supabase database with the user ID.
+4. Row-Level Security (RLS) ensures users only access their own bookmarks.
+5. Supabase Realtime subscriptions update the UI instantly across multiple tabs.
+
+---
+
+## Problems Faced & Solutions
+
+### 1. Google OAuth Redirect Issues
+**Problem:** After deployment, login was not working correctly due to redirect URL mismatch.  
+**Solution:** Added the Vercel deployment URL to Supabase Authentication → URL Configuration.
+
+### 2. Environment Variables Missing on Deployment
+**Problem:** App was not connecting to Supabase after deployment.  
+**Solution:** Added `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel environment variables.
+
+### 3. Real-time Updates Not Reflecting
+**Problem:** Bookmark list was not updating across multiple tabs.  
+**Solution:** Implemented Supabase Realtime subscriptions to listen for insert and delete events.
+
+### 4. Data Privacy Between Users
+**Problem:** Needed to ensure users cannot see each other’s bookmarks.  
+**Solution:** Enabled Supabase Row-Level Security (RLS) and added policies to restrict data access based on `user_id`.
+
+---
+
+## Setup Instructions (Local Development)
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Payalingle/smart-bookmark-app.git
+   cd smart-bookmark-app
+Install dependencies:
+
+2. npm install
+   Create a .env.local file and add:
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+3. Run the development server:
+   npm run dev
+   
