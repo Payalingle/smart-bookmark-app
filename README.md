@@ -77,16 +77,16 @@ Users can log in with Google, add private bookmarks, view them in real-time, and
 ## Setup Instructions (Local Development)
 
 1. Clone the repository:
-   ```bash
    git clone https://github.com/Payalingle/smart-bookmark-app.git
    cd smart-bookmark-app
-Install dependencies:
-
-2. npm install
-   Create a .env.local file and add:
+   
+2. Install dependencies:
+   npm install
+   
+3. Create a .env.local file and add:
    NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 
-3. Run the development server:
+4. Run the development server:
    npm run dev
    
