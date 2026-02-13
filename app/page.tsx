@@ -82,10 +82,13 @@ export default function Home() {
   };
 
   const signInWithGoogle = async () => {
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-    });
-  };
+  await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: "https://smart-bookmark-app-one-omega.vercel.app",
+    },
+  });
+};
 
   const signOut = async () => {
     await supabase.auth.signOut();
